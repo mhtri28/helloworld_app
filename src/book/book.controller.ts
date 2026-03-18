@@ -1,6 +1,6 @@
 import { Controller, Get } from '@nestjs/common';
 
-@Controller('books')
+@Controller('book')
 export class BookController {
   @Get()
   findAll(): string {
