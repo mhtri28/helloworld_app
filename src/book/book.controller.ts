@@ -1,17 +1,20 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, Param, Query } from '@nestjs/common';
+import { BookService } from './book.service';
 
 @Controller('book')
 export class BookController {
+  constructor(private readonly bookService: BookService) {}
+
   @Get()
   findAll(): string {
-    return 'This action returns all books';
-  }
-  @Get(':id')
-  findOne(): string {
-    return 'This action returns a book';
+    return this.bookService.findAll();
   }
   @Get('search')
-  search(): string {
-    return 'This action searches for a book';
+  search(@Query('q') query: string): string {
+    return this.bookService.search(query);
+  }
+  @Get(':id')
+  findOne(@Param('id') id: string): string {
+    return this.bookService.findOne(Number(id));
   }
 }
